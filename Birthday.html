@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love! ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        :root {
+            --soft-pink: #ffe5ec;
+            --love-red: #ff4d6d;
+            --warm-gold: #ffb703;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, var(--soft-pink), #fff5f8);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* --- Header & Distance --- */
+        .travel-banner {
+            width: 100%;
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 30px;
+        }
+
+        /* --- The Main Card --- */
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.15);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            border: 3px solid white;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--love-red);
+            font-size: 3rem;
+            margin: 10px 0;
+        }
+
+        /* --- Countdown Section --- */
+        .countdown-box {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            font-weight: bold;
+            color: var(--love-red);
+        }
+        .timer-label { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+
+        /* --- Virtual Candle --- */
+        #candle-section { margin: 20px 0; cursor: pointer; }
+        .candle { font-size: 4rem; transition: 0.3s; }
+        .candle.blown { opacity: 0.5; filter: grayscale(1); }
+
+        /* --- Spotify Player --- */
+        .music-player {
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* --- Interactions --- */
+        .btn-action {
+            background: var(--love-red);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+        .btn-action:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+
+        #secret-message {
+            display: none;
+            margin-top: 20px;
+            line-height: 1.6;
+            font-style: italic;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: floatHearts 4s linear forwards;
+        }
+        @keyframes floatHearts {
+            to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="travel-banner">
+        📍 My Heart ✈️ <span id="miles">...</span> miles 📍 Your Heart
+    </div>
+
+    <div class="container">
+        <div id="candle-section" onclick="blowCandle()">
+            <div class="candle" id="cake-emoji">🎂</div>
+            <p id="candle-hint" style="font-size: 0.8rem; color: #aaa;">(Click the cake to blow out the candle & make a wish!)</p>
+        </div>
+
+        <h1>Happy Birthday, Love!</h1>
+        
+        <div class="countdown-box">
+            <p style="margin-top: 0; font-size: 0.9rem;">Time until I hold you again:</p>
+            <div class="timer">
+                <div><span id="days">00</span><div class="timer-label">Days</div></div>
+                <div><span id="hours">00</span><div class="timer-label">Hrs</div></div>
+                <div><span id="mins">00</span><div class="timer-label">Mins</div></div>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="showLove()">Read My Letter 💌</button>
+
+        <div id="secret-message">
+            <p>Every mile between us is just a reminder of how much you're worth the wait. You aren't just my partner; you're my favorite person in every timezone.
+                 was going to send you a massive, expensive gift, but then I remembered that having me as a girlfriend is already the greatest gift anyone could ever receive. You're welcome. 💁‍♀️
+I’m incredibly proud of the man you’re becoming, even if you still [insert something silly he does, like 'can’t find your own socks' or 'play too many video games']. I’m counting down every single second until I can stop hugging my phone and start hugging you.
+Eat a huge slice of cake for me—actually, eat two, so you can start working on that ‘dad bod’ I’m going to love anyway. I love you more than the distance between us (and that’s saying a lot because my legs are tired just thinking about the flight). See you soon, birthday boy! ❤️"
+            </p>
+            <p>"Happy Birthday to my favorite long-distance headache! 🎉</p>
+        </div>
+
+        <div class="music-player">
+            <!-- Replace the URL below with your own Spotify Embed Link if you want! -->
+            <iframe style="border-radius:12px" src="c:\Users\latif\Downloads\Lord Huron - The Night We Met (Official Audio).mp4" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // 1. SET YOUR DATE HERE (Year, Month - 1, Day)
+        // Example: May 25, 2026 is (2026, 3, 25)
+        const targetDate = new Date(2026, 4, 25).getTime(); 
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h;
+            document.getElementById('mins').innerText = m;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Candle Interaction
+        function blowCandle() {
+            document.getElementById('cake-emoji').innerHTML = "🍰";
+            document.getElementById('cake-emoji').classList.add('blown');
+            document.getElementById('candle-hint').innerText = "Wish made! ✨ Check your phone soon for a real kiss.";
+            for(let i=0; i<20; i++) spawnHeart('✨');
+        }
+
+        // 3. Letter & Hearts
+        function showLove() {
+            document.getElementById('secret-message').style.display = 'block';
+            for(let i=0; i<40; i++) {
+                setTimeout(() => spawnHeart('❤️'), i * 100);
+            }
+        }
+
+        function spawnHeart(symbol) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = symbol;
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.duration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Random Miles just for cuteness
+        document.getElementById('miles').innerText = Math.floor(Math.random() * 5000 + 500);
+    </script>
+</body>
+</html>
